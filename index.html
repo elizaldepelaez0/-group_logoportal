@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Fish & Harvest Helper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .logos-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            vertical-align: middle;
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .daily-fish:hover {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .daily-fish:hover .logo-text {
+            color: white !important;
+        }
+
+        .harvest-helper:hover {
+            background: linear-gradient(135deg, #2c5f2d 0%, #1e4e1f 100%);
+        }
+
+        .harvest-helper:hover .logo-text {
+            color: white !important;
+        }
+
+        .kaumahan-harvest:hover {
+            background: linear-gradient(135deg, #5cb85c 0%, #4cae4c 100%);
+        }
+
+        .kaumahan-harvest:hover .logo-text {
+            color: white !important;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            margin-right: 1rem;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .daily-fish .logo-text {
+            color: #dc3545;
+        }
+
+        .harvest-helper .logo-text {
+            color: #2c5f2d;
+        }
+
+        .kaumahan-harvest .logo-text {
+            color: #5cb85c;
+        }
+
+        .separator {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            align-self: center;
+        }
+
+        @media (max-width: 1200px) {
+            .logos-container {
+                gap: 0.8rem;
+                padding: 1.5rem;
+            }
+            
+            .logo-wrapper {
+                padding: 1.2rem 1.8rem;
+            }
+            
+            .logo-img {
+                height: 55px;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .logos-container {
+                gap: 0.6rem;
+                padding: 1rem;
+            }
+            
+            .logo-wrapper {
+                padding: 1rem 1.5rem;
+            }
+            
+            .logo-img {
+                height: 50px;
+                margin-right: 0.8rem;
+            }
+            
+            .logo-text {
+                font-size: 1.1rem;
+            }
+            
+            .separator {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logos-container {
+                gap: 1rem;
+                padding: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .logo-wrapper {
+                padding: 1.2rem 2rem;
+                width: 100%;
+                max-width: 320px;
+                justify-content: center;
+            }
+            
+            .logo-img {
+                height: 50px;
+                margin-right: 1rem;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+            
+            .separator {
+                font-size: 1.5rem;
+                margin: 0.5rem 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logos-container {
+                gap: 0.8rem;
+                padding: 0.8rem;
+            }
+            
+            .logo-wrapper {
+                padding: 1rem 1.5rem;
+                max-width: 280px;
+            }
+            
+            .logo-img {
+                height: 45px;
+                margin-right: 0.8rem;
+            }
+            
+            .logo-text {
+                font-size: 1.1rem;
+            }
+            
+            .separator {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logos-container {
+                gap: 0.6rem;
+                padding: 0.6rem;
+            }
+            
+            .logo-wrapper {
+                padding: 0.8rem 1.2rem;
+                max-width: 250px;
+            }
+            
+            .logo-img {
+                height: 40px;
+                margin-right: 0.6rem;
+            }
+            
+            .logo-text {
+                font-size: 1rem;
+            }
+            
+            .separator {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .logos-container {
+                gap: 0.5rem;
+                padding: 0.5rem;
+            }
+            
+            .logo-wrapper {
+                padding: 0.6rem 1rem;
+                max-width: 220px;
+            }
+            
+            .logo-img {
+                height: 35px;
+                margin-right: 0.5rem;
+            }
+            
+            .logo-text {
+                font-size: 0.9rem;
+            }
+            
+            .separator {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logos-container">
+        <a href="https://daily-fish.onrender.com/" target="_blank" class="logo-wrapper daily-fish" title="Visit Daily Fish Website">
+            <img src="fish.png" alt="Daily Fish Logo" class="logo-img">
+            <span class="logo-text">DAILY FISH</span>
+        </a>
+
+        <div class="separator">•</div>
+
+        <a href="https://kaumahan-harvest-market.onrender.com/" target="_blank" class="logo-wrapper kaumahan-harvest" title="Visit Kaumahan Harvest Market Website">
+            <img src="logo.png" alt="Kaumahan Harvest Market Logo" class="logo-img">
+            <span class="logo-text">KAUMAHAN HARVEST MARKET</span>
+        </a>
+
+        <div class="separator">•</div>
+
+        <a href="https://harvest-6dtq.onrender.com/" target="_blank" class="logo-wrapper harvest-helper" title="Visit Harvest Helper Website">
+            <img src="logo.png.png" alt="Harvest Helper Logo" class="logo-img">
+            <span class="logo-text">HARVEST HELPER</span>
+        </a>
+    </div>
+</body>
+</html>
